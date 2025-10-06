@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Value Booster - India</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Home Value Booster</h1>
+    <p class="subtitle">Practical ideas to enhance Indian middle-class homes</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Discover Curated Ideas</h2>
+      <div class="row">
+        <input id="searchInput" placeholder="Search: kitchen, lighting, balcony..." />
+        <select id="filterCategory">
+          <option value="">All categories</option>
+          <option value="interiors">Interiors</option>
+          <option value="kitchen">Kitchen</option>
+          <option value="bathroom">Bathroom</option>
+          <option value="windows">Windows</option>
+          <option value="balcony">Balcony</option>
+          <option value="services">Services</option>
+        </select>
+        <select id="filterPropertyType">
+          <option value="">All property types</option>
+          <option value="apartment">Apartment</option>
+          <option value="independent">Independent</option>
+          <option value="villa">Villa</option>
+        </select>
+        <select id="filterBudget">
+          <option value="">Any budget</option>
+          <option value="low">Low (≤ ₹80k)</option>
+          <option value="medium">Medium (≤ ₹2L)</option>
+          <option value="high">High (> ₹2L)</option>
+        </select>
+        <button id="btnSearch">Search</button>
+      </div>
+      <div id="ideasList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Get Personalized Recommendations</h2>
+      <form id="personalForm" class="form">
+        <div class="row">
+          <label>Property type</label>
+          <select name="propertyType">
+            <option value="">Select</option>
+            <option value="apartment">Apartment</option>
+            <option value="independent">Independent house</option>
+            <option value="villa">Villa</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Carpet area (sq ft)</label>
+          <input type="number" name="carpetArea" min="0" />
+        </div>
+        <div class="row">
+          <label>Bedrooms</label>
+          <input type="number" name="bedrooms" min="0" />
+        </div>
+        <div class="row">
+          <label>Bathrooms</label>
+          <input type="number" name="bathrooms" min="0" />
+        </div>
+        <div class="row">
+          <label>Building age (years)</label>
+          <input type="number" name="buildingAgeYears" min="0" />
+        </div>
+        <div class="row">
+          <label>Climate</label>
+          <select name="climate">
+            <option value="">Select</option>
+            <option value="humid">Humid</option>
+            <option value="hot">Hot</option>
+            <option value="dry">Dry</option>
+            <option value="cold">Cold</option>
+            <option value="monsoon">Monsoon</option>
+            <option value="temperate">Temperate</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Has balcony?</label>
+          <select name="hasBalcony">
+            <option value="">Select</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Home has good natural light?</label>
+          <select name="hasNaturalLight">
+            <option value="">Select</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Goal</label>
+          <select name="goal">
+            <option value="">General</option>
+            <option value="sell">Sell</option>
+            <option value="rent">Rent</option>
+            <option value="enjoy">Enjoy living</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Budget</label>
+          <select name="budget">
+            <option value="">Any</option>
+            <option value="low">Low (≤ ₹80k)</option>
+            <option value="medium">Medium (≤ ₹2L)</option>
+            <option value="high">High (> ₹2L)</option>
+          </select>
+        </div>
+        <button type="submit">Get ideas</button>
+      </form>
+      <div id="personalizedList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Submit Your Property Details</h2>
+      <form id="submitPropertyForm" class="form">
+        <div class="row">
+          <label>City</label>
+          <input name="city" placeholder="e.g. Pune" required />
+        </div>
+        <div class="row">
+          <label>Area (locality)</label>
+          <input name="locality" placeholder="e.g. Wakad" required />
+        </div>
+        <div class="row">
+          <label>Property type</label>
+          <select name="propertyType" required>
+            <option value="apartment">Apartment</option>
+            <option value="independent">Independent house</option>
+            <option value="villa">Villa</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Carpet area (sq ft)</label>
+          <input type="number" name="carpetArea" min="0" required />
+        </div>
+        <div class="row">
+          <label>Bedrooms</label>
+          <input type="number" name="bedrooms" min="0" required />
+        </div>
+        <div class="row">
+          <label>Bathrooms</label>
+          <input type="number" name="bathrooms" min="0" required />
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="submitMsg" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Admin Panel</h2>
+      <div class="row">
+        <input id="adminToken" placeholder="Admin token (default: admin123)" />
+        <button id="btnLoadProps">Load Submissions</button>
+      </div>
+      <div id="propertiesList" class="list"></div>
+
+      <h3>Add / Edit Recommendation</h3>
+      <form id="adminRecForm" class="form">
+        <div class="row">
+          <label>Title</label>
+          <input name="title" required />
+        </div>
+        <div class="row">
+          <label>Description</label>
+          <input name="description" required />
+        </div>
+        <div class="row">
+          <label>Category</label>
+          <select name="category">
+            <option value="interiors">Interiors</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="bathroom">Bathroom</option>
+            <option value="windows">Windows</option>
+            <option value="balcony">Balcony</option>
+            <option value="services">Services</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Tags (comma separated)</label>
+          <input name="tags" placeholder="e.g. low-budget, lighting" />
+        </div>
+        <div class="row">
+          <label>Property types (comma separated)</label>
+          <input name="propertyTypes" placeholder="apartment, villa" />
+        </div>
+        <div class="row">
+          <label>Climate tags (comma separated)</label>
+          <input name="climateTags" placeholder="humid, hot" />
+        </div>
+        <div class="row">
+          <label>Cost min (₹)</label>
+          <input type="number" name="costMin" />
+        </div>
+        <div class="row">
+          <label>Cost max (₹)</label>
+          <input type="number" name="costMax" />
+        </div>
+        <div class="row">
+          <label>Impact score (1-10)</label>
+          <input type="number" name="impactScore" min="1" max="10" value="6" />
+        </div>
+        <div class="row">
+          <label>Effort</label>
+          <select name="effortLevel">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button type="submit">Save Recommendation</button>
+      </form>
+      <div id="adminMsg" class="muted"></div>
+      <div id="adminRecs" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="container muted">
+    Built for B.Tech 2nd year: Node, Express, HTML, CSS, JS
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
